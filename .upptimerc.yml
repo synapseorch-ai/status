@@ -3,22 +3,27 @@ repo: status
 
 sites:
   - name: Website
+    icon: https://synapseorch.com/icon.svg
     url: https://synapseorch.com/
     maxResponseTime: 8000
   - name: Cloud app
+    icon: https://synapseorch.com/icon.svg
     url: https://accounts.synapseorch.com/login
     maxResponseTime: 8000
   - name: API
+    icon: https://synapseorch.com/icon.svg
     url: https://api.synapseorch.com/healthz
     maxResponseTime: 8000
     __dangerous__body_down_if_text_missing: '"status":"ok"'
   - name: MCP server
+    icon: https://synapseorch.com/icon.svg
     # Answers 401 with its sign-in details when it is up: a client must sign in first.
     url: https://api.synapseorch.com/api/v1/mcp
     expectedStatusCodes:
       - 401
     maxResponseTime: 8000
   - name: Docs
+    icon: https://synapseorch.com/icon.svg
     url: https://docs.synapseorch.com/
     maxResponseTime: 8000
 
