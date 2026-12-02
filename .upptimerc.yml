@@ -29,7 +29,13 @@ sites:
 
 status-website:
   cname: status.synapseorch.com
-  logoUrl: https://synapseorch.com/icon.svg
+  logoUrl: /logo.svg
+  faviconSvg: /favicon.svg
+  favicon: /logo-192.png
+  # The site's look (assets/synapseorch.css: its colours, Inter, light or dark by the visitor's setting).
+  links:
+    - rel: stylesheet
+      href: /synapseorch.css
   name: SynapseOrch status
   introTitle: "**SynapseOrch** status"
   introMessage: Live uptime and response times for the SynapseOrch website, Cloud app, API, MCP server and docs, checked every 5 minutes. Something wrong that isn't shown here? Write to [support@synapseorch.com](mailto:support@synapseorch.com).
