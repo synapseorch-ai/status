@@ -1,0 +1,467 @@
+/*
+ * The status page in SynapseOrch's own look: the colours of synapseorch.com
+ * (its tokens.css), Inter, and its 6px corner scale. Light unless the
+ * visitor's system is set to dark, as on the site.
+ *
+ * Upptime adds this through the `links` entry in .upptimerc.yml, and then
+ * appends its stock theme and global.css again when the page starts up, so
+ * every rule here starts with `html` (or `html:root`) to win on specificity
+ * rather than on order. Upptime's component styles carry generated class
+ * names that change between its releases, so this file never names them:
+ * where a component sets a property that has to change, the rule uses
+ * !important instead.
+ */
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --wash: #f4f8fc;
+  --surface: #ffffff;
+  --surface-2: #f1f3f4;
+  --border: #d1d5d8;
+  --border-strong: #9ea3a7;
+  --text: #12171b;
+  --text-muted: #23282d;
+  --text-faint: #4e5459;
+  --accent: #0f71b0;
+  --accent-ink: #0d68a3;
+  --accent-fg: #ffffff;
+  --accent-subtle: #e9f4fe;
+  --success: #1d7d3e;
+  --success-subtle: #e6fae9;
+  --danger: #c22826;
+  --danger-subtle: #fff0ee;
+  --amber: #f9b73f;
+  --amber-subtle: #fff3dc;
+  --on-fill: #ffffff;
+  --on-amber: #1d1406;
+  --radius: 6px;
+  --ok-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%231d7d3e'/%3E%3Cpath d='M5.5 10.4l3 3 6-6.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* The response-time graphs, drawn in the accent (see article.graph below). */
+  --graph-fill: color-mix(in oklab, var(--accent) 22%, transparent);
+
+  /* Upptime's own variables, from the tokens above. */
+  --body-background-color: var(--bg);
+  --body-text-color: var(--text);
+  --card-background-color: var(--surface);
+  --card-border-color: var(--border);
+  --nav-background-color: transparent;
+  --nav-border-bottom-color: var(--border);
+  --nav-current-border-bottom-color: transparent;
+  --up-border-left-color: var(--border);
+  --down-border-left-color: var(--danger);
+  --down-background-color: var(--danger-subtle);
+  --degraded-border-left-color: var(--amber);
+  --tag-color: var(--on-fill);
+  --tag-up-background-color: var(--success);
+  --tag-down-background-color: var(--danger);
+  --tag-degraded-background-color: var(--amber);
+  --change-background-color: var(--accent-subtle);
+  --error-button-border-color: var(--accent);
+  --error-button-background-color: var(--accent);
+  --error-button-color: var(--accent-fg);
+  --submit-button-border-color: var(--accent);
+  --submit-button-background-color: var(--accent);
+  --submit-button-color: var(--accent-fg);
+  --code-color: var(--text);
+  --code-background-color: var(--surface-2);
+  --graph-opacity: 1;
+  --graph-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root {
+    color-scheme: dark;
+    --bg: #0d1216;
+    --wash: #0f161b;
+    --surface: #13181c;
+    --surface-2: #1a2025;
+    --border: #22272c;
+    --border-strong: #3a4147;
+    --text: #f0f4f8;
+    --text-muted: #bcc2c7;
+    --text-faint: #93999f;
+    --accent: #45cffc;
+    --accent-ink: #45cffc;
+    --accent-fg: #040f14;
+    --accent-subtle: #012b38;
+    --success: #6cd092;
+    --success-subtle: #132a1b;
+    --danger: #f47b74;
+    --danger-subtle: #391917;
+    --amber: #f9bb51;
+    --amber-subtle: #2e2207;
+    --on-fill: #080c10;
+    --on-amber: #1d1406;
+    --ok-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%236cd092'/%3E%3Cpath d='M5.5 10.4l3 3 6-6.4' fill='none' stroke='%23080c10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --graph-fill: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+}
+
+/* ── Page ─────────────────────────────────────────────────────────────── */
+
+html body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(to bottom, var(--wash), var(--bg) 420px) no-repeat, var(--bg);
+}
+
+html a {
+  color: var(--accent-ink);
+  text-underline-offset: 3px;
+}
+
+html .container {
+  max-width: 840px;
+  padding: 0 24px;
+}
+
+html h1,
+html h2,
+html h3,
+html h4 {
+  color: var(--text);
+}
+
+html h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0;
+}
+
+html h3 {
+  opacity: 1;
+  color: var(--text-faint);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Top bar: the site's wordmark size and its quiet links ────────────── */
+
+html nav {
+  font-weight: 500 !important;
+  padding: 0 !important;
+  margin-bottom: 56px !important;
+}
+
+html nav .logo {
+  padding: 0 !important;
+  margin-right: 24px !important;
+  font-size: 19px;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+html nav .logo img {
+  height: 30px !important;
+  width: 30px;
+  margin-right: 10px !important;
+  border-radius: 0 !important;
+}
+
+html nav ul a {
+  padding: 22px 12px !important;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+html nav ul a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+html nav [aria-current] {
+  border-bottom: 0 !important;
+}
+
+/* ── Heading and intro ────────────────────────────────────────────────── */
+
+html main header h1 {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+html main header .lead {
+  font-size: 16px !important;
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+/* ── One service's page: its name, its two figures, its chart ──────── */
+
+html main h1 {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+
+html main h1 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+html main h1 .tag {
+  vertical-align: 8px;
+  margin-left: 10px;
+}
+
+/* Each label over its figure, the figures side by side. */
+html main dl {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  justify-content: start;
+  column-gap: 48px;
+  margin: 20px 0 8px;
+}
+
+html main dl dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+html main dl dd {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Upptime's chart draws in teal from script; turn it toward the accent. */
+html main canvas {
+  filter: hue-rotate(36deg) saturate(1.1);
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────── */
+
+html article {
+  border-radius: calc(var(--radius) * 1.5);
+  padding: 18px 20px;
+  border-left-width: 1px !important;
+  transition: border-color 0.15s;
+}
+
+html article + article {
+  margin-top: 10px;
+}
+
+html article.link:hover {
+  border-color: var(--border-strong) !important;
+}
+
+html article h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+html article h4 a {
+  color: var(--text);
+}
+
+html article h4 .icon {
+  display: none;
+}
+
+/* A dot by each name says up, slow or down: colour only for the outcome. */
+html article.link h4::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: 2px;
+  background: var(--success);
+}
+
+html article.degraded h4::before {
+  background: var(--amber);
+}
+
+html article.down h4::before {
+  background: var(--danger);
+}
+
+html article .data {
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 0 !important;
+}
+
+html article.graph {
+  color: var(--text-faint);
+  font-size: 14px;
+  isolation: isolate;
+}
+
+/*
+ * Upptime paints each response-time graph as the card's background, a teal
+ * PNG. The PNG becomes a mask instead, filled with the site's own blue, so
+ * the graph is the brand colour exactly, in either theme. raw.githubusercontent
+ * serves the PNGs with an open CORS header, which a mask image needs.
+ */
+html article.graph[style*="--background"] {
+  background-image: none !important;
+}
+
+html article.graph[style*="--background"]::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--graph-fill);
+  -webkit-mask: var(--background) right center / contain no-repeat;
+  mask: var(--background) right center / contain no-repeat;
+  pointer-events: none;
+}
+
+/*
+ * The one-line verdict at the top. Upptime writes a ✅ emoji into its text;
+ * ::first-letter hides that one character (it needs a block, not a flex box)
+ * and a drawn check takes its place.
+ */
+html main > article.up:not(.link) {
+  display: block;
+  background: var(--ok-icon) 18px center / 20px no-repeat, var(--success-subtle);
+  border-color: color-mix(in oklab, var(--success) 30%, transparent) !important;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 18px 14px 40px;
+  margin-bottom: 40px;
+}
+
+html main > article.up:not(.link)::first-letter {
+  font-size: 0;
+}
+
+html article.down-active {
+  color: var(--text);
+}
+
+/* ── The 24h / 7d / 30d / 1y / all switch, as segmented tabs ──────────── */
+
+html form.r {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--surface);
+}
+
+html form.r label {
+  display: block;
+  margin: 0 !important;
+  padding: 3px 11px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+html form.r label:hover {
+  color: var(--text);
+}
+
+html form.r input:checked + label {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600 !important;
+}
+
+html main > .f {
+  margin-bottom: 14px;
+}
+
+/* ── Tags on incidents ────────────────────────────────────────────────── */
+
+html .tag {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 2px 9px;
+  font-size: 12px;
+}
+
+html .tag.degraded {
+  color: var(--on-amber);
+}
+
+/* ── Buttons and fields (the rate-limit and error pages) ──────────────── */
+
+html a.error-button,
+html .submit-button {
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+html input[type="text"],
+html input[type="password"] {
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+
+html footer {
+  opacity: 1 !important;
+  margin-top: 64px !important;
+  padding: 24px 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+html footer a {
+  color: inherit;
+}
+
+/* ── Phones: the bar keeps the mark and its three links; the heading below
+   carries the name. ───────────────────────────────────────────────────── */
+
+@media (max-width: 560px) {
+  html nav .logo > div {
+    display: none;
+  }
+
+  html nav .logo {
+    margin-right: 8px !important;
+  }
+
+  html nav ul a {
+    padding: 22px 8px !important;
+  }
+
+  html main h1,
+  html main header h1 {
+    font-size: 32px;
+  }
+}
